@@ -1,0 +1,149 @@
+
+    :root {
+      /* Colors */
+      --clr-red: hsl(0, 78%, 62%);
+      --clr-cyan: hsl(180, 62%, 55%);
+      --clr-orange: hsl(34, 97%, 64%);
+      --clr-blue: hsl(212, 86%, 64%);
+
+      --clr-grey-500: hsl(234, 12%, 34%);
+      --clr-grey-400: hsl(212, 6%, 44%);
+      --clr-white: hsl(0, 0%, 100%);
+
+      /* Typography */
+      --ff-poppins: "Poppins", sans-serif;
+      --fw-light: 200;
+      --fw-regular: 400;
+      --fw-bold: 600;
+
+      --fs-body: 15px;
+      --fs-heading: clamp(1.5rem, 2.5vw, 2.25rem);
+      --fs-card-title: 1.125rem;
+
+      /* Layout */
+      --card-radius: 0.5rem;
+      --card-padding: 1.5rem;
+      --container-max: 1100px;
+      --gap: 2rem;
+
+      /* Shadows */
+      --shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--ff-poppins);
+      font-size: var(--fs-body);
+      background-color: #f8f9fb;
+      color: var(--clr-grey-500);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ===== Header Section ===== */
+    .header h1 {
+      font-weight: var(--fw-light);
+      font-size: var(--fs-heading);
+      color: var(--clr-grey-500);
+    }
+
+    .header h2 {
+      font-weight: var(--fw-bold);
+      font-size: var(--fs-heading);
+      color: var(--clr-grey-500);
+      margin-bottom: 1rem;
+    }
+
+    .header p {
+      font-weight: var(--fw-regular);
+      color: var(--clr-grey-400);
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Grid Layout ===== */
+    .grid {
+      display: grid;
+      gap: var(--gap);
+
+      /* Mobile: single column */
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    /* Desktop Grid */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+          "supervisor team-builder calculator"
+          ". karma .";
+      }
+    }
+
+    /* ===== Card Styles ===== */
+    .card {
+      background-color: var(--clr-white);
+      padding: var(--card-padding);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      text-align: left;
+      border-top: 4px solid transparent;
+    }
+
+    .card h3 {
+      font-size: var(--fs-card-title);
+      font-weight: var(--fw-bold);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-weight: var(--fw-regular);
+      color: var(--clr-grey-400);
+      line-height: 1.6;
+    }
+
+    .card img {
+      display: block;
+      margin-left: auto;
+      margin-top: 1.5rem;
+      width: 48px;
+      height: auto;
+    }
+
+    /* ===== Specific Card Colors via Grid Areas ===== */
+    .supervisor { 
+      grid-area: supervisor;
+      border-top-color: var(--clr-cyan);
+    }
+
+    .team-builder { 
+      grid-area: team-builder;
+      border-top-color: var(--clr-red);
+    }
+
+    .karma { 
+      grid-area: karma;
+      border-top-color: var(--clr-orange);
+    }
+
+    .calculator { 
+      grid-area: calculator;
+      border-top-color: var(--clr-blue);
+    }
+  
