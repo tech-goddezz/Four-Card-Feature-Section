@@ -1,5 +1,4 @@
-
-    :root {
+:root {
       /* Colors */
       --clr-red: hsl(0, 78%, 62%);
       --clr-cyan: hsl(180, 62%, 55%);
@@ -21,6 +20,7 @@
       --fs-card-title: 1.125rem;
 
       /* Layout */
+      --card-max-width: 350px;
       --card-radius: 0.5rem;
       --card-padding: 1.5rem;
       --container-max: 1100px;
@@ -41,10 +41,7 @@
       font-size: var(--fs-body);
       background-color: #f8f9fb;
       color: var(--clr-grey-500);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      line-height: 1.6;
     }
 
     .container {
@@ -73,17 +70,18 @@
       color: var(--clr-grey-400);
       max-width: 550px;
       margin: 0 auto 3rem;
-      line-height: 1.6;
     }
 
     /* ===== Grid Layout ===== */
     .grid {
       display: grid;
+      justify-content: center;
       gap: var(--gap);
-
-      /* Mobile: single column */
-      grid-template-columns: 1fr;
-      align-items: center;
+      grid-template-areas:
+        "supervisor"
+        "team"
+        "karma"
+        "calculator";
     }
 
     /* Desktop Grid */
@@ -91,8 +89,9 @@
       .grid {
         grid-template-columns: repeat(3, 1fr);
         grid-template-areas:
-          "supervisor team-builder calculator"
+          "supervisor team calculator"
           ". karma .";
+        align-items: center;
       }
     }
 
@@ -104,6 +103,7 @@
       box-shadow: var(--shadow);
       text-align: left;
       border-top: 4px solid transparent;
+      max-width: var(--card-max-width);
     }
 
     .card h3 {
@@ -115,7 +115,6 @@
     .card p {
       font-weight: var(--fw-regular);
       color: var(--clr-grey-400);
-      line-height: 1.6;
     }
 
     .card img {
@@ -132,8 +131,8 @@
       border-top-color: var(--clr-cyan);
     }
 
-    .team-builder { 
-      grid-area: team-builder;
+    .team { 
+      grid-area: team;
       border-top-color: var(--clr-red);
     }
 
@@ -146,4 +145,3 @@
       grid-area: calculator;
       border-top-color: var(--clr-blue);
     }
-  
